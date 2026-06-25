@@ -30,7 +30,7 @@ jobs:
           toolchain: ${{ matrix.rust }}
 
       - name: cache cargo registry
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: ~/.cargo/registry
           key: ubuntu-cargo-registry-${{ hashFiles('**/Cargo.lock') }}
@@ -38,7 +38,7 @@ jobs:
             ubuntu-cargo-registry-
 
       - name: cache cargo index
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: ~/.cargo/git
           key: ubuntu-cargo-index-${{ hashFiles('**/Cargo.lock') }}
@@ -46,7 +46,7 @@ jobs:
             ubuntu-cargo-index-
 
       - name: cache cargo build
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: target
           key: ubuntu-${{ matrix.rust }}-k8s${{ matrix.k8s-version }}-cargo-build-target-${{ hashFiles('**/Cargo.lock') }}
@@ -80,7 +80,7 @@ jobs:
           components: rustfmt, clippy
 
       - name: cache cargo registry
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: ~/.cargo/registry
           key: ubuntu-cargo-registry-${{ hashFiles('**/Cargo.lock') }}
@@ -88,7 +88,7 @@ jobs:
             ubuntu-cargo-registry-
 
       - name: cache cargo index
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: ~/.cargo/git
           key: ubuntu-cargo-index-${{ hashFiles('**/Cargo.lock') }}
@@ -96,7 +96,7 @@ jobs:
             ubuntu-cargo-index-
 
       - name: cache cargo build
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: target
           key: ubuntu-k8s${{ matrix.k8s-version }}-cargo-build-target-${{ hashFiles('**/Cargo.lock') }}
@@ -164,7 +164,7 @@ jobs:
         uses: dtolnay/rust-toolchain@stable
 
       - name: cache cargo registry
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: ~/.cargo/registry
           key: ubuntu-cargo-registry-${{ hashFiles('**/Cargo.lock') }}
@@ -172,7 +172,7 @@ jobs:
             ubuntu-cargo-registry-
 
       - name: cache cargo index
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: ~/.cargo/git
           key: ubuntu-cargo-index-${{ hashFiles('**/Cargo.lock') }}
